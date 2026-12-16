@@ -64,8 +64,8 @@ def test_summary_uses_source_and_structured_output_and_caches(backend):
     assert result.summary == SUMMARY["takeaway"]
     assert result.key_points == tuple(SUMMARY["key_points"])
     _, request = calls[0]
-    assert request["model"] == "gpt-5-nano"
-    assert request["reasoning_effort"] == "minimal"
+    assert request["model"] == "gpt-6-luna"
+    assert request["reasoning_effort"] == "none"
     assert request["max_completion_tokens"] == 2048
     assert request["store"] is False
     assert request["response_format"]["json_schema"]["strict"] is True
@@ -288,7 +288,7 @@ def test_real_sdk_serializes_and_parses_summary_without_network(backend):
         requests.append(request)
         return httpx.Response(200, json={
             "id": "chatcmpl-test", "object": "chat.completion", "created": 0,
-            "model": "gpt-5-nano",
+            "model": "gpt-6-luna",
             "choices": [{
                 "index": 0, "finish_reason": "stop",
                 "message": {"role": "assistant", "content": json.dumps(SUMMARY), "refusal": None},
@@ -303,7 +303,7 @@ def test_real_sdk_serializes_and_parses_summary_without_network(backend):
         assert summarizer.summarize(article()).summary_status == "ai"
     assert requests[0].url.path == "/v1/chat/completions"
     body = json.loads(requests[0].content)
-    assert body["model"] == "gpt-5-nano"
+    assert body["model"] == "gpt-6-luna"
     assert body["response_format"]["json_schema"]["schema"] == module.SUMMARY_SCHEMA
 
 

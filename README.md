@@ -61,9 +61,9 @@ It uses full RSS article content when supplied; otherwise it downloads the artic
 readable text with Trafilatura. The title or publisher description alone is never used to
 generate an AI summary.
 
-The default model is the inexpensive `gpt-5-nano`. Each summary has one takeaway sentence and
+The default model is the cost-efficient `gpt-6-luna`. Each summary has one takeaway sentence and
 exactly two key points, totaling **at most 60 words**, validated before rendering. Requests
-use structured JSON output, minimal reasoning, a 2,048-token completion limit (including
+use structured JSON output, no reasoning, a 2,048-token completion limit (including
 reasoning tokens), and at most 24,000 source characters. Longer sources are explicitly labeled
 **AI summary (partial article)**. Article text is sent to OpenAI; API response storage is disabled.
 Do not configure feeds containing private or sensitive material.
@@ -71,7 +71,7 @@ Do not configure feeds containing private or sensitive material.
 Requests are sequential, starting at least **60 seconds apart**, including retries. Set repository
 Actions variables `OPENAI_MODEL` or `SUMMARY_INTERVAL_SECONDS` to override these defaults
 (interval must be at least 1 second; model must support Chat Completions, strict JSON schemas,
-and `minimal` reasoning). A hundred uncached readable articles takes roughly
+and `none` reasoning effort). A hundred uncached readable articles takes roughly
 100 minutes plus fetch/request time; the workflow has a six-hour limit. Pacing helps with
 rate limits, not token costs. This uses ordinary API requests, **not** OpenAI's asynchronous
 Batch API: it avoids waiting up to 24 hours and publishes the digest in the same workflow.
