@@ -55,7 +55,7 @@ jobs:
           PERIOD: ${{ inputs.period || 'scheduled' }}
           DIGEST_TIMEZONE: Asia/Kolkata
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5-nano' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
           SUMMARY_INTERVAL_SECONDS: ${{ vars.SUMMARY_INTERVAL_SECONDS || '60' }}
         run: |
           # Manual weekly sends go to a temp dir so they don't mark the scheduled digest as sent.

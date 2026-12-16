@@ -20,7 +20,7 @@ from .aggregator import Article, USER_AGENT
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = "gpt-5-nano"
+DEFAULT_MODEL = "gpt-6-luna"
 DEFAULT_INTERVAL_SECONDS = 60.0
 MAX_INPUT_CHARS = 24_000
 MIN_INPUT_WORDS = 80
@@ -89,7 +89,7 @@ class Summarizer:
                             "title": article.title, "partial_source": partial, "article_text": text,
                         })},
                     ],
-                    reasoning_effort="minimal",
+                    reasoning_effort="none",
                     max_completion_tokens=2048,
                     store=False,
                     response_format={
